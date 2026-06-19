@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lyriqueteruanny.github.io/webzh-hth-com-cn-2/sitemap.xml

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华体会 · 稳定入口与页面说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f2f2;
+            color: #2c3e3f;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 980px;
+            width: 100%;
+        }
+
+        /* 开场 hero */
+        .hero {
+            margin-bottom: 2.8rem;
+            padding: 0 0.4rem;
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            font-weight: 350;
+            letter-spacing: 0.02em;
+            color: #1f2e30;
+            border-left: 4px solid #799b9e;
+            padding-left: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .hero small {
+            display: block;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: #6b8285;
+            font-weight: 350;
+            padding-left: 1.6rem;
+        }
+
+        /* 卡片通用设计 */
+        .card {
+            background: #fafbfb;
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 0 0 1px rgba(170, 190, 190, 0.3);
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), 0 0 0 1px #b3cbce;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #1b3d40;
+            letter-spacing: 0.01em;
+            border-bottom: 1px dashed #d0dedf;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin: 1.2rem 0 0.5rem;
+            color: #2b5559;
+        }
+
+        .intro-text p {
+            margin-bottom: 1rem;
+        }
+
+        /* 特点列表 */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .feature-list li {
+            flex: 1 1 180px;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.4rem 0.6rem;
+            padding: 0.6rem 0.8rem;
+            background: #f4f8f8;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            border: 1px solid #dce8e9;
+            color: #1f4246;
+        }
+
+        .feature-list li::before {
+            content: "→";
+            color: #799b9e;
+            font-weight: 400;
+            display: inline-block;
+            width: 1.2rem;
+        }
+
+        /* 场景提示 */
+        .scene-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .scene-item {
+            flex: 1 1 160px;
+            background: #f4f7f7;
+            padding: 0.8rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #d6e2e3;
+            font-size: 0.95rem;
+            color: #1b3d40;
+        }
+
+        .scene-item span {
+            font-weight: 450;
+            color: #3c6b6f;
+        }
+
+        /* 引用 / 提示块 */
+        .note-box {
+            background: #eef4f4;
+            border-radius: 24px;
+            padding: 1.2rem 1.6rem;
+            margin: 1.8rem 0 0.6rem;
+            border-left: 5px solid #8baeb2;
+            font-size: 0.95rem;
+            color: #1f3f42;
+        }
+
+        .note-box strong {
+            font-weight: 500;
+            color: #1d4e52;
+        }
+
+        /* 温和结尾 */
+        .closing {
+            margin: 2.2rem 0 1rem;
+            padding: 1.6rem 1.8rem;
+            background: #f2f7f7;
+            border-radius: 30px;
+            border: 1px solid #d2e0e1;
+            text-align: center;
+            font-size: 0.98rem;
+            color: #274d51;
+        }
+
+        .closing a {
+            color: #1d6d73;
+            text-decoration: none;
+            font-weight: 450;
+            border-bottom: 1px dotted #aac2c5;
+            transition: border 0.15s;
+        }
+
+        .closing a:hover {
+            border-bottom: 1px solid #1d6d73;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin: 1rem 0 0.2rem;
+        }
+
+        .faq-mini div {
+            background: #f4f8f8;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid #d6e2e3;
+            font-size: 0.9rem;
+        }
+
+        .faq-mini div strong {
+            display: block;
+            font-weight: 500;
+            color: #1b4a4f;
+            margin-bottom: 0.2rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #dae5e6;
+            margin: 1.6rem 0;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 600px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+                padding-left: 0.8rem;
+            }
+
+            .card {
+                padding: 1.2rem 1.2rem;
+            }
+
+            .feature-list li {
+                flex: 1 1 100%;
+            }
+
+            .scene-item {
+                flex: 1 1 100%;
+            }
+
+            .faq-mini {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 开场短句 -->
+    <div class="hero">
+        <p>在寻找一个真正稳定的页面入口？</p>
+        <small>从结构到内容，让每一次访问都清晰可循</small>
+    </div>
+
+    <!-- 介绍承接段落：稳定入口与页面说明 -->
+    <div class="card intro-text">
+        <h2>关于入口与页面</h2>
+        <p>
+            当用户打开一个网页，最先接触的便是首页的引导。一个好的入口应当同时具备<span style="color:#2a5f63; font-weight:450;">稳定性</span>与<span style="color:#2a5f63; font-weight:450;">可读性</span>——它不依赖多余跳转，也不对访问者施加额外操作。正因如此，<a href="https://webzh-hth.com.cn" style="color:#1d6d73; text-decoration:none; border-bottom:1px dotted #aac2c5;">华体会</a>在页面设计上更注重直接的信息传递，减少模糊路径。
+        </p>
+        <p>
+            从结构上看，一个成熟的页面应包含清晰的区域划分：内容介绍、特点归纳、场景参考和辅助说明。这些模块共同支撑起用户的浏览预期，让人能够快速判断当前页面的用途。下文将逐一梳理这些组成部分。
+        </p>
+    </div>
+
+    <!-- 特点列表 -->
+    <div class="card">
+        <h2>页面结构特点</h2>
+        <ul class="feature-list">
+            <li>入口明确，路径直观</li>
+            <li>内容分区独立，便于定位</li>
+            <li>说明性文字克制，不堆砌</li>
+            <li>响应式布局，适配多数设备</li>
+            <li>配色低对比，减少视觉负担</li>
+        </ul>
+        <p style="margin-top: 1rem; font-size: 0.95rem; color: #3a6064;">
+            以上特点并非孤立存在，它们共同指向一个目标：让页面本身成为可靠的说明书。
+        </p>
+    </div>
+
+    <!-- 场景与提示 -->
+    <div class="card">
+        <h2>常见使用场景</h2>
+        <div class="scene-grid">
+            <div class="scene-item"><span>首次浏览</span> — 通过首页了解服务基调</div>
+            <div class="scene-item"><span>回顾信息</span> — 快速查阅特点与说明</div>
+            <div class="scene-item"><span>引导分享</span> — 将稳定入口推荐给他人</div>
+            <div class="scene-item"><span>功能验证</span> — 检查页面是否按预期呈现</div>
+        </div>
+
+        <div class="note-box">
+            <strong>提示：</strong> 页面中的每个模块都承担特定角色，建议先通读内容再使用链接。直接访问 <a href="https://webzh-hth.com.cn" style="color:#1d6d73; text-decoration:none; border-bottom:1px dotted #aac2c5;">华体会</a> 可查看完整页面。
+        </div>
+    </div>
+
+    <!-- FAQ 摘要（问答风格） -->
+    <div class="card">
+        <h2>FAQ 摘要 — 关于页面与入口</h2>
+        <div class="faq-mini">
+            <div>
+                <strong>为什么强调“稳定入口”？</strong>
+                稳定的入口意味着链接长期有效，页面内容保持一致，减少用户因地址变动产生的困惑。
+            </div>
+            <div>
+                <strong>页面说明有什么作用？</strong>
+                它帮助新用户理解当前页面的定位，避免因信息缺失而反复猜测。
+            </div>
+            <div>
+                <strong>特点列表是否固定？</strong>
+                特点随页面迭代优化，但始终围绕可读性和结构清晰两个核心。
+            </div>
+        </div>
+    </div>
+
+    <!-- 温和结尾 -->
+    <div class="closing">
+        <p style="margin-bottom: 0.3rem;">
+            页面是一种媒介，它的价值在于被理解，而非被猜测。
+        </p>
+        <p>
+            <a href="https://webzh-hth.com.cn">华体会</a> 在入口与内容之间保持了朴素的平衡。
+        </p>
+        <hr style="max-width: 180px; margin: 1rem auto; border-color: #c9d9da;">
+        <p style="font-size: 0.85rem; color: #5b7f83;">
+            希望这个页面能成为你探索的可靠起点。
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
