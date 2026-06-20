@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简明指南 · xingkong.com</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #faf9f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            color: #1e1e1e;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* hero区 – 极简杂志横幅 */
+        .hero {
+            margin-top: 1.2rem;
+            margin-bottom: 3.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #dcd9d4;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: #1e1e1e;
+            margin-bottom: 0.5rem;
+        }
+        .hero .subhead {
+            font-size: 1rem;
+            color: #6b6964;
+            letter-spacing: 0.3px;
+            font-weight: 400;
+            margin-top: 0.25rem;
+        }
+
+        /* 背景说明——一句干净的白描 */
+        .backnote {
+            background: #f1efec;
+            padding: 1.25rem 1.4rem;
+            border-radius: 2px;
+            margin-bottom: 2.8rem;
+            font-size: 0.95rem;
+            color: #2e2c28;
+            line-height: 1.6;
+            border-left: 3px solid #b8b2a8;
+        }
+
+        /* 正文段落区域 — 窄栏/清晰的层级 */
+        .content-section {
+            margin-bottom: 2.8rem;
+        }
+        .content-section h2 {
+            font-size: 1.5rem;
+            font-weight: 450;
+            letter-spacing: -0.01em;
+            border-bottom: 1px solid #e5e1db;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.2rem;
+            color: #1e1e1e;
+        }
+        .content-section p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: #2b2a27;
+        }
+        .content-section p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* 卡片式提示块 — 用于 FAQ 摘要 / 提醒 */
+        .tip-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin: 2rem 0 2.5rem 0;
+        }
+        .tip-card {
+            background: #ffffff;
+            border: 1px solid #e2ded8;
+            padding: 1.2rem 1.4rem;
+            border-radius: 2px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .tip-card h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            color: #1e1e1e;
+        }
+        .tip-card p {
+            font-size: 0.95rem;
+            color: #3f3d39;
+            margin: 0.15rem 0 0 0;
+            line-height: 1.6;
+        }
+
+        /* 页尾访问提示 — 自然嵌入链接 */
+        .footer-note {
+            margin-top: 3rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #dcd9d4;
+            font-size: 0.95rem;
+            color: #4f4c46;
+            line-height: 1.7;
+        }
+        .footer-note a {
+            color: #1e1e1e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #b8b2a8;
+            font-weight: 450;
+            transition: text-decoration-color 0.2s;
+        }
+        .footer-note a:hover {
+            text-decoration-color: #1e1e1e;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e5e1db;
+            margin: 2rem 0;
+        }
+
+        /* 响应式 */
+        @media (max-width: 500px) {
+            body { padding: 1.5rem 1rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .content-section h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 杂志式横幅 -->
+    <div class="hero">
+        <h1>xingkong.com</h1>
+        <div class="subhead">简明指南 · 访问与场景说明</div>
+    </div>
+
+    <!-- 背景说明：站点定位 -->
+    <div class="backnote">
+        这是一个关于信息汇集与访问提示的专题页。站点本身并非一个产品，而是一个提供特定内容入口的聚合点。以下说明帮助你快速了解其用途与访问方式。
+    </div>
+
+    <!-- 三段自然介绍 -->
+    <div class="content-section">
+        <h2>站点背景与定位</h2>
+        <p>
+            <strong>xingkong.com</strong> 所指向的内容空间，最初以资源索引与导航为起点。经过多轮整理，目前呈现为一种偏向实用信息归类的页面结构。整体不强调品牌叙事，更接近一份经过梳理的参考页——你可以将它看作一个安静的起点，而非终点。
+        </p>
+        <p>
+            从实际浏览者的角度出发，这个站点适合在需要查阅特定主题时前往。它不追求高频更新，但保持内容的基本可读性与指引清晰度。如果你习惯直接面对信息而非层层跳转，这里的组织方式或许能节省一些时间。
+        </p>
+    </div>
+
+    <div class="content-section">
+        <h2>典型使用场景</h2>
+        <p>
+            一个常见的使用方式是在桌面浏览器中打开并参照页面内提供的指引。无论是了解某个概念、寻找相关资源，还是核对一些基础信息，<strong>xingkong.com</strong> 都倾向于给出直接、克制的陈述。移动端访问同样顺畅，但一些外部链接可能更适合在宽屏下阅读。
+        </p>
+        <p>
+            需要留意的是，该站点并不依赖用户注册或个性化推荐，所有内容均为公开可读。因此它更适合作为信息旅途中的一站，而非需要长期驻留的平台。
+        </p>
+    </div>
+
+    <div class="content-section">
+        <h2>访问提醒与建议</h2>
+        <p>
+            不论你是第一次打开，还是偶尔回访，都建议先浏览页面顶部的索引或最近更新的部分。站内链接通常指向经过筛选的外部内容，但时效性与准确性仍建议自行验证。部分页面可能包含较多文本，使用浏览器的查找功能（Ctrl+F / Cmd+F）能快速定位关键词。
+        </p>
+        <p>
+            另外，由于站点结构偏向静态，某些外部资源可能会随时间失效。如果你发现链接无法打开，不妨隔一段时间再试，或通过其他渠道核对同一信息。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要 —— 以卡片形式呈现两个常见疑问 -->
+    <div class="tip-grid">
+        <div class="tip-card">
+            <h3>这个站点主要提供什么？</h3>
+            <p>汇集经过筛选的参考信息与访问路径，帮助浏览者快速定位特定主题下的实用内容。没有广告弹窗，也没有会员体系。</p>
+        </div>
+        <div class="tip-card">
+            <h3>如何确认信息的可靠性？</h3>
+            <p>站点仅做索引与概述，具体事实建议对照原始出处。页面会尽量保留出处线索，但最终判断仍需依靠浏览者自己。</p>
+        </div>
+    </div>
+
+    <!-- 页尾访问提示 —— 自然句子嵌入链接 -->
+    <div class="footer-note">
+        <p>
+            若想直接前往站点浏览，可以使用域名 <a href="https://cnweb-xingkong.com">xingkong.com</a>。这个地址是当前内容的主要入口，后续结构变化也会保持该域名不变。建议将页面加入书签，以备后续需要时快速定位。
+        </p>
+        <p style="margin-top: 1rem; color: #6b6964; font-size: 0.9rem;">
+            — 整理于一份安静的说明页 · 内容保持平实与克制 —
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
