@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 xingkong.com —— 一份用途说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f9f9f9;
+            font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+            color: #1f2d3d;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        .page {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 1.8rem 4rem;
+            background: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        /* 首页横幅（极简杂志风格） */
+        .hero {
+            padding: 2.4rem 0 1.8rem;
+            margin-bottom: 2.2rem;
+            border-bottom: 1px solid #eaeef3;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #0b1a2a;
+            margin-bottom: 0.4rem;
+        }
+        .hero .sub {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #5f6c7a;
+            margin-top: 0.2rem;
+            letter-spacing: 0.02em;
+        }
+        .hero .meta {
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            color: #8f9aa8;
+        }
+
+        /* 背景说明块 */
+        .context-box {
+            background: #f2f5f9;
+            padding: 1.6rem 1.6rem;
+            margin: 1.8rem 0 2.2rem;
+            border-radius: 8px;
+            border-left: 4px solid #2c6e9c;
+        }
+        .context-box p {
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+        }
+        .context-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 正文通用 */
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 450;
+            margin: 2rem 0 0.8rem;
+            color: #132433;
+            letter-spacing: -0.01em;
+        }
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 1.4rem 0 0.5rem;
+            color: #1f364b;
+        }
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: #2c3e4f;
+        }
+        a {
+            color: #1a6b9a;
+            text-decoration: none;
+            border-bottom: 1px solid #c6d9e8;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        a:hover {
+            color: #0a3b5a;
+            border-bottom-color: #1a6b9a;
+        }
+
+        /* 特点列表（极简卡片风格） */
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.6rem;
+            margin: 1.4rem 0 1.8rem;
+        }
+        .feature-item {
+            flex: 1 1 180px;
+            background: #fafbfc;
+            padding: 1.2rem 1.2rem 1rem;
+            border-radius: 6px;
+            border: 1px solid #e4eaf0;
+        }
+        .feature-item h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #1a2d3e;
+        }
+        .feature-item p {
+            font-size: 0.9rem;
+            color: #465a6b;
+            margin-bottom: 0;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            margin: 2rem 0 1.4rem;
+            padding: 1.2rem 0;
+            border-top: 1px solid #eaeef3;
+            border-bottom: 1px solid #eaeef3;
+        }
+        .faq-summary dt {
+            font-weight: 500;
+            margin-top: 0.8rem;
+            color: #173445;
+            font-size: 0.95rem;
+        }
+        .faq-summary dt:first-child {
+            margin-top: 0.2rem;
+        }
+        .faq-summary dd {
+            margin: 0.2rem 0 0.6rem 0.8rem;
+            font-size: 0.9rem;
+            color: #4a5f70;
+        }
+
+        /* 页尾提示 */
+        .footer-note {
+            margin-top: 3rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #e2e8ef;
+            font-size: 0.95rem;
+            color: #4e6477;
+        }
+        .footer-note strong {
+            font-weight: 500;
+            color: #1a2f43;
+        }
+
+        /* 响应式 */
+        @media (max-width: 500px) {
+            .page {
+                padding: 2rem 1.2rem 3rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .feature-grid {
+                gap: 1rem;
+            }
+            .feature-item {
+                flex: 1 1 100%;
+            }
+        }
+        @media (min-width: 900px) {
+            .page {
+                padding: 4rem 2.5rem 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 横幅 -->
+    <div class="hero">
+        <h1>xingkong.com</h1>
+        <div class="sub">一个用来快速理解用途的说明页</div>
+        <div class="meta">杂志专题 · 用途简报</div>
+    </div>
+
+    <!-- 背景说明：为什么会有这个网站 -->
+    <div class="context-box">
+        <p>很多人在第一次遇到 <strong>xingkong.com</strong> 时，会想先弄清楚：<br>“这个网站是做什么的？它适合谁？我该从哪里开始？”</p>
+        <p>这份说明就是为此准备的。我们整理了关于该平台的基本信息、典型使用方式以及一些常见疑问，帮你用最短的时间建立认识。以下内容基于公开资料和用户反馈整理，力求平实、清晰。</p>
+    </div>
+
+    <!-- 三段自然介绍：从用途角度切入 -->
+    <h2>一、它面向哪些场景</h2>
+    <p><strong>xingkong.com</strong> 当前以“beta”版本形式运营，主要服务于对信息聚合、轻量交互以及内容管理有需求的个人或小团队。它不强调复杂的后台配置，而是希望让用户快速上手，完成从浏览到整理的基本操作。</p>
+    <p>如果你正在寻找一个结构直观、没有过多干扰项的线上工具空间，或者想尝试一种更干净的浏览与组织方式，不妨花几分钟了解它的界面逻辑。</p>
+
+    <h2>二、核心特点与使用感受</h2>
+    <p>根据目前版本的使用体验，平台在视觉上偏向克制与留白，功能入口集中，操作路径较短。它没有堆砌大量模块，而是保留了几个关键区域，让注意力更集中在内容本身。</p>
+    <div class="feature-grid">
+        <div class="feature-item">
+            <h4>极简界面</h4>
+            <p>主区域信息层级清晰，色调柔和，适合长时间使用而不容易产生视觉疲劳。</p>
+        </div>
+        <div class="feature-item">
+            <h4>快速导航</h4>
+            <p>主要功能通过顶部或侧边栏即可到达，无需多层跳转，降低学习成本。</p>
+        </div>
+        <div class="feature-item">
+            <h4>内容优先</h4>
+            <p>页面核心区域始终为内容服务，减少装饰性元素，突出阅读与整理效率。</p>
+        </div>
+    </div>
+
+    <h2>三、典型用法与日常场景</h2>
+    <p>在日常使用中，用户通常将 <a href="https://beta-xingkong.com">xingkong.com</a> 作为轻量级的信息收拢节点。例如：订阅或收藏感兴趣的条目、快速记录想法、在团队内共享简单列表。它不适合替代专业项目管理工具，但在需要快速组织零散信息时，会是一个顺手的选择。</p>
+    <p>另外，平台也提供了一定的自定义空间，让你可以按照自己的习惯调整展示方式——这一点对经常处理类似内容的用户来说尤为实用。</p>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <h3 style="margin-top:0; font-size:1.1rem; font-weight:500;">常见疑问摘要</h3>
+        <dl>
+            <dt>Q：需要注册才能使用吗？</dt>
+            <dd>是的，beta 版本目前需要创建账户才能保存数据，但注册流程很简洁。</dd>
+            <dt>Q：移动端体验如何？</dt>
+            <dd>页面适配了手机屏幕，核心功能在移动设备上也能顺畅使用，不过复杂操作建议在平板或桌面端进行。</dd>
+            <dt>Q：数据是否安全？</dt>
+            <dd>平台采用了常规加密传输，建议不要存放高度敏感信息。如有更严格隐私需求，可参考其服务说明。</dd>
+        </dl>
+    </div>
+
+    <!-- 页尾访问提示 -->
+    <div class="footer-note">
+        <p><strong>延伸参考</strong> —— 若读完以上介绍后想进一步感受实际界面，可以前往 <a href="https://beta-xingkong.com">xingkong.com</a> 浏览。当前为 beta 版本，功能和界面可能持续调整，建议以实际页面为准。</p>
+        <p style="margin-bottom:0; font-size:0.85rem; color:#6f7e8e;">—— 本文档仅用于用途说明，不构成产品承诺。2025</p>
+    </div>
+
+</div>
+</body>
+</html>
