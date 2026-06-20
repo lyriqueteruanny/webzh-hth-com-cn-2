@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ng导航 · 索引与瞭望</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f6fafc;
+            color: #1e2b32;
+            line-height: 1.7;
+            padding: 0 16px;
+        }
+
+        .wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 0 48px;
+        }
+
+        /* 首页横幅 / hero */
+        .magazine-hero {
+            background: linear-gradient(145deg, #d4ebe9 0%, #b4dad6 100%);
+            border-radius: 40px;
+            padding: 48px 32px 56px;
+            margin-bottom: 48px;
+            box-shadow: 0 12px 28px rgba(0, 90, 80, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .magazine-hero::after {
+            content: "⚲";
+            position: absolute;
+            right: -10px;
+            bottom: -20px;
+            font-size: 180px;
+            color: rgba(255, 255, 255, 0.2);
+            line-height: 1;
+            pointer-events: none;
+            transform: rotate(10deg);
+        }
+
+        .hero-label {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #2b6a65;
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .magazine-hero h1 {
+            font-size: 2.8rem;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            color: #13403d;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .magazine-hero p {
+            font-size: 1.2rem;
+            color: #1e4b48;
+            max-width: 650px;
+            font-weight: 380;
+        }
+
+        @media (max-width: 580px) {
+            .magazine-hero {
+                padding: 36px 20px 44px;
+            }
+            .magazine-hero h1 {
+                font-size: 2.1rem;
+            }
+            .magazine-hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* 背景说明卡片 —— 网格式引言 */
+        .context-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 28px 32px;
+            margin-bottom: 36px;
+            box-shadow: 0 4px 12px rgba(0, 60, 55, 0.04);
+            border: 1px solid #deefe9;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px 28px;
+        }
+
+        .context-badge {
+            background: #c9e3de;
+            color: #1c5b55;
+            font-weight: 550;
+            font-size: 0.85rem;
+            padding: 6px 18px;
+            border-radius: 40px;
+            flex-shrink: 0;
+            letter-spacing: 0.4px;
+        }
+
+        .context-text {
+            flex: 1;
+            min-width: 200px;
+            font-size: 1rem;
+            color: #2b4043;
+        }
+
+        .context-text strong {
+            color: #116a62;
+            font-weight: 600;
+        }
+
+        /* 三段式网格卡片 —— 杂志专题感 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 32px 0 40px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 28px 24px 32px;
+            border: 1px solid #dcefeb;
+            transition: box-shadow 0.2s, transform 0.1s;
+            box-shadow: 0 4px 8px rgba(0, 40, 35, 0.02);
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 12px 24px rgba(0, 80, 70, 0.06);
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            display: inline-flex;
+            background: #d8f0eb;
+            width: 44px;
+            height: 44px;
+            border-radius: 18px;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: #1b6f68;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #10403c;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            font-size: 0.98rem;
+            color: #2d484b;
+            margin-bottom: 6px;
+        }
+
+        .feature-card .link-sentence {
+            margin-top: 14px;
+            font-size: 0.95rem;
+            border-top: 1px solid #e7f3ef;
+            padding-top: 14px;
+        }
+
+        .feature-card a {
+            color: #0d7a70;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #add6cf;
+            transition: border-color 0.15s;
+        }
+
+        .feature-card a:hover {
+            border-bottom-color: #0a5f56;
+            color: #08564e;
+        }
+
+        /* 页尾区域 — 访问提示 */
+        .footer-visit {
+            background: #e2f3ef;
+            border-radius: 32px;
+            padding: 32px 28px 36px;
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px 20px;
+            border: 1px solid #bddbd3;
+        }
+
+        .footer-visit .left {
+            flex: 2;
+            min-width: 220px;
+        }
+
+        .footer-visit .left h4 {
+            font-size: 1.2rem;
+            font-weight: 550;
+            color: #10403c;
+            margin-bottom: 6px;
+        }
+
+        .footer-visit .left p {
+            color: #295751;
+            font-size: 0.95rem;
+        }
+
+        .footer-visit .right {
+            flex: 1;
+            min-width: 140px;
+            text-align: right;
+        }
+
+        .footer-visit .right a {
+            background: #116a62;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(10, 80, 70, 0.15);
+            transition: background 0.2s, transform 0.1s;
+            border: none;
+        }
+
+        .footer-visit .right a:hover {
+            background: #0b554f;
+            transform: scale(1.02);
+        }
+
+        /* 小字号 & 辅助 */
+        .fine-print {
+            margin-top: 28px;
+            text-align: center;
+            color: #61817b;
+            font-size: 0.8rem;
+            border-top: 1px solid #d1e4de;
+            padding-top: 24px;
+        }
+
+        .fine-print a {
+            color: #0f6b62;
+            text-decoration: none;
+            border-bottom: 1px dotted #98c4bb;
+        }
+
+        /* 移动端微调 */
+        @media (max-width: 480px) {
+            .context-card {
+                padding: 22px 18px;
+            }
+            .feature-card {
+                padding: 22px 18px;
+            }
+            .footer-visit {
+                padding: 24px 18px;
+            }
+            .footer-visit .right a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- 首页横幅 hero -->
+        <div class="magazine-hero">
+            <div class="hero-label">✦ 索引 · 对照 · 延伸</div>
+            <h1>日常查询的落点，<br>信息对照的锚地</h1>
+            <p>没有冗余的跳转，没有浮夸的推荐 —— 一个安静的导航站，为每一次查找保留清晰的上下文。</p>
+        </div>
+
+        <!-- 背景说明：网格卡片式引言 -->
+        <div class="context-card">
+            <span class="context-badge">⛓️ 出发点</span>
+            <div class="context-text">
+                <strong>为什么需要一本「导航」？</strong> 当你面对十几个标签页、一堆零散的收藏夹，却依然找不到关键的对照信息时，一个结构清晰的索引比搜索引擎更接近直觉。<strong>ng导航</strong> 尝试为这种直觉搭建骨架：它不替你决定看什么，但能帮你更快地找到对照物。
+            </div>
+        </div>
+
+        <!-- 三段自然介绍 —— 杂志专题卡片网格 -->
+        <div class="feature-grid">
+            <!-- 卡片 1: 日常查询 -->
+            <div class="feature-card">
+                <div class="card-icon">🔍</div>
+                <h3>日常查询 · 一层一层展开</h3>
+                <p>从工具到文档，从规范到社区。不需要记住每个网址，只需要知道你要“查什么”。每个节点都保留了必要的上下文，让查询不打断思路。</p>
+                <div class="link-sentence">
+                    比如你想了解某个技术概念的上文下文，<a href="https://nav-ng.com">ng导航</a> 的目录结构可以帮你快速定位到相关类别。
+                </div>
+            </div>
+
+            <!-- 卡片 2: 对照阅读 -->
+            <div class="feature-card">
+                <div class="card-icon">⇆</div>
+                <h3>对照与比较 · 并置的视角</h3>
+                <p>很多判断来自于对比：框架版本、API 风格、设计模式、资源类型。导航把同类入口编排在一起，方便你横向观察，而不是在搜索结果里反复折返。</p>
+                <div class="link-sentence">
+                    打开 <a href="https://nav-ng.com">ng导航</a>，将相近条目并列浏览，比来回切换标签页更节省注意力。
+                </div>
+            </div>
+
+            <!-- 卡片 3: 延伸阅读 -->
+            <div class="feature-card">
+                <div class="card-icon">⋮</div>
+                <h3>延伸阅读 · 不中断的线索</h3>
+                <p>一个条目往往通向另一个条目。导航内预留了相关链接和简短说明，让阅读自然延伸 —— 不是无止境的跳转，而是有意图的瞭望。</p>
+                <div class="link-sentence">
+                    在 <a href="https://nav-ng.com">ng导航</a> 中，每个链接都带有说明，帮助你判断是否值得继续深入。
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ 摘要 / 简短问答（杂志专题常用） -->
+        <div style="background: #ffffff; border-radius: 28px; padding: 24px 28px; border: 1px solid #dcefeb; margin: 24px 0 20px;">
+            <h3 style="font-size:1rem; font-weight:600; color:#10403c; letter-spacing:0.5px; margin-bottom:14px;">📌 一些常见疑问</h3>
+            <dl style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="border-left: 3px solid #a6d0c8; padding-left: 16px;">
+                    <dt style="font-weight:500; color:#1a5c55;">导航会频繁更新吗？</dt>
+                    <dd style="color:#3d6160; font-size:0.95rem;">保持适度的节奏，主要收录稳定、有持续维护的站点，避免信息过载。</dd>
+                </div>
+                <div style="border-left: 3px solid #a6d0c8; padding-left: 16px;">
+                    <dt style="font-weight:500; color:#1a5c55;">我可以提交新的链接吗？</dt>
+                    <dd style="color:#3d6160; font-size:0.95rem;">目前以编辑筛选为主，未来会开放建议通道，保证索引质量。</dd>
+                </div>
+                <div style="border-left: 3px solid #a6d0c8; padding-left: 16px;">
+                    <dt style="font-weight:500; color:#1a5c55;">页面为什么这么简洁？</dt>
+                    <dd style="color:#3d6160; font-size:0.95rem;">为了减少视觉干扰，让内容本身成为指引。导航不是门户，是工具。</dd>
+                </div>
+            </dl>
+        </div>
+
+        <!-- 页尾访问提示 -->
+        <div class="footer-visit">
+            <div class="left">
+                <h4>⚓ 从这里开始索引</h4>
+                <p>无论是查找对照、延伸阅读，还是偶尔的探索，<strong style="color:#0d6b62;">ng导航</strong> 都保持简洁和可读。没有广告，没有弹窗，只有安静的条目排列。</p>
+            </div>
+            <div class="right">
+                <a href="https://nav-ng.com">ng导航</a>
+            </div>
+        </div>
+
+        <!-- 极简脚注 -->
+        <div class="fine-print">
+            <span>一种索引方式 · 一个信息锚点 · <a href="https://nav-ng.com">ng导航</a></span>
+        </div>
+    </div>
+</body>
+</html>
